@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><defs>
+<radialGradient id="glow" cx="0.5" cy="0.4" r="0.75">
+<stop offset="0" stop-color="#d4af37" stop-opacity="0.35"/>
+<stop offset="0.45" stop-color="#d4af37" stop-opacity="0.10"/>
+<stop offset="1" stop-color="#d4af37" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#141419"/>
+<stop offset="0.55" stop-color="#0c0c10"/>
+<stop offset="1" stop-color="#17130a"/>
+</linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f0d47a"/>
+<stop offset="0.5" stop-color="#d4af37"/>
+<stop offset="1" stop-color="#8a6a1f"/>
+</linearGradient>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<rect width="800" height="600" fill="url(#glow)"/>
+<g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+<line x1="0" y1="150.0" x2="800" y2="150.0"/><line x1="0" y1="300.0" x2="800" y2="300.0"/><line x1="0" y1="450.0" x2="800" y2="450.0"/>
+</g><g transform="translate(400 300) scale(150)" fill="url(#gold)">
+<path d="M0 -1 C 0.5 -0.4, 0.85 -0.05, 0.7 0.35 C 0.95 0.25, 1 0.6, 0.75 0.8 C 0.45 1.05, -0.45 1.05, -0.75 0.8 C -1 0.6, -0.95 0.25, -0.7 0.35 C -0.85 -0.05, -0.5 -0.4, 0 -1 Z"/>
+<circle cx="0" cy="0.45" r="0.28" fill="#0c0c10" opacity="0.55"/>
+</g><circle cx="400" cy="300" r="180" fill="none" stroke="#d4af37" stroke-opacity="0.14" stroke-width="2" stroke-dasharray="3 12"/></svg>

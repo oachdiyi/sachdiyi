@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><defs>
+<radialGradient id="glow" cx="0.5" cy="0.4" r="0.75">
+<stop offset="0" stop-color="#d4af37" stop-opacity="0.35"/>
+<stop offset="0.45" stop-color="#d4af37" stop-opacity="0.10"/>
+<stop offset="1" stop-color="#d4af37" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#141419"/>
+<stop offset="0.55" stop-color="#0c0c10"/>
+<stop offset="1" stop-color="#17130a"/>
+</linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f0d47a"/>
+<stop offset="0.5" stop-color="#d4af37"/>
+<stop offset="1" stop-color="#8a6a1f"/>
+</linearGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#glow)"/>
+<g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+<line x1="0" y1="157.5" x2="1200" y2="157.5"/><line x1="0" y1="315.0" x2="1200" y2="315.0"/><line x1="0" y1="472.5" x2="1200" y2="472.5"/>
+</g><g transform="translate(600 330) rotate(-6)" fill="url(#gold)">
+<rect x="-143.0" y="-17.6" width="286.0" height="35.2" rx="13.2"/>
+<rect x="-170.5" y="-46.199999999999996" width="37.400000000000006" height="92.39999999999999" rx="13.2"/>
+<rect x="133.1" y="-46.199999999999996" width="37.400000000000006" height="92.39999999999999" rx="13.2"/>
+<rect x="-203.5" y="-33.0" width="28.6" height="66.0" rx="11.0"/>
+<rect x="174.9" y="-33.0" width="28.6" height="66.0" rx="11.0"/>
+</g><text x="600" y="150" text-anchor="middle" font-family="serif" font-size="64" font-weight="bold" fill="url(#gold)">Khalil Gym</text></svg>

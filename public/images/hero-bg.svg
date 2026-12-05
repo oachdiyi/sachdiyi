@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs>
+<radialGradient id="glow" cx="0.5" cy="0.35" r="0.75">
+<stop offset="0" stop-color="#d4af37" stop-opacity="0.35"/>
+<stop offset="0.45" stop-color="#d4af37" stop-opacity="0.10"/>
+<stop offset="1" stop-color="#d4af37" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#141419"/>
+<stop offset="0.55" stop-color="#0c0c10"/>
+<stop offset="1" stop-color="#17130a"/>
+</linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f0d47a"/>
+<stop offset="0.5" stop-color="#d4af37"/>
+<stop offset="1" stop-color="#8a6a1f"/>
+</linearGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<rect width="1600" height="900" fill="url(#glow)"/>
+<g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+<line x1="0" y1="225.0" x2="1600" y2="225.0"/><line x1="0" y1="450.0" x2="1600" y2="450.0"/><line x1="0" y1="675.0" x2="1600" y2="675.0"/>
+</g><g transform="translate(800 470) rotate(-8)" fill="url(#gold)">
+<rect x="-195.0" y="-24.0" width="390.0" height="48.0" rx="18.0"/>
+<rect x="-232.5" y="-63.0" width="51.00000000000001" height="126.0" rx="18.0"/>
+<rect x="181.5" y="-63.0" width="51.00000000000001" height="126.0" rx="18.0"/>
+<rect x="-277.5" y="-45.0" width="39.0" height="90.0" rx="15.0"/>
+<rect x="238.5" y="-45.0" width="39.0" height="90.0" rx="15.0"/>
+</g><g transform="translate(430 620)">
+<circle r="90" fill="none" stroke="url(#gold)" stroke-width="14.4"/>
+<circle r="37.8" fill="none" stroke="url(#gold)" stroke-width="7.2" opacity="0.8"/>
+<circle r="10.799999999999999" fill="url(#gold)"/>
+</g><g transform="translate(1180 300)">
+<circle r="70" fill="none" stroke="url(#gold)" stroke-width="11.200000000000001"/>
+<circle r="29.4" fill="none" stroke="url(#gold)" stroke-width="5.6000000000000005" opacity="0.8"/>
+<circle r="8.4" fill="url(#gold)"/>
+</g><g opacity="0.5"><g transform="translate(1250 640)" fill="none" stroke="url(#gold)" stroke-width="14.4" stroke-linecap="round">
+<path d="M -45.0 -9.0 C -81.0 -90.0, 81.0 -90.0, 45.0 -9.0"/>
+<circle cx="0" cy="37.8" r="55.8" fill="url(#gold)" stroke="none" opacity="0.92"/>
+</g></g><circle cx="800" cy="470" r="290" fill="none" stroke="#d4af37" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="4 14"/></svg>
