@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Telegram Message Exporter",
+  "version": "1.0.0",
+  "description": "Private, local exports of accessible Telegram Web A and Web K message histories to TXT, JSON, CSV, and HTML.",
+  "minimum_chrome_version": "109",
+  "action": {
+    "default_title": "Open Telegram Message Exporter",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "unlimitedStorage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://web.telegram.org/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.telegram.org/a/*",
+        "https://web.telegram.org/k/*"
+      ],
+      "js": [
+        "src/shared.js",
+        "src/extractor.js",
+        "src/collector.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Telegram Message Exporter</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/shared.js"></script>
+  <script defer src="src/formats.js"></script>
+  <script defer src="src/db.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Telegram Message Exporter home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img"><path d="M7 22.5 40 8 31 40l-10.5-11L7 22.5Z" fill="currentColor"/><path d="m20.5 29 19-21-25 17 6 4Z" fill="var(--md-on-primary)" opacity=".72"/><path d="m20.5 29 1 9 5-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span><strong>Telegram</strong><small>Message Exporter</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span id="connection-pill" class="status-pill" data-state="offline"><span class="status-dot"></span><span id="connection-label">Not connected</span></span>
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Change color theme" title="Change color theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> LOCAL-FIRST ARCHIVING</div>
+          <h1>Every word,<br><span>beautifully kept.</span></h1>
+          <p>Export the conversations you can access, without sending a single byte to a server. Thoughtful tools for your Telegram history.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-outer"></div>
+          <div class="orbit orbit-inner"></div>
+          <div class="floating-bubble bubble-one"><span></span><span></span><span></span></div>
+          <div class="floating-bubble bubble-two"><svg viewBox="0 0 24 24"><path d="m4 11 16-7-5 16-4-6-7-3Z" fill="currentColor"/></svg></div>
+          <div class="art-center"><svg viewBox="0 0 48 48"><path d="M7 22.5 40 8 31 40l-10.5-11L7 22.5Z" fill="currentColor"/><path d="m20.5 29 19-21-25 17 6 4Z" fill="var(--md-on-primary)" opacity=".72"/></svg></div>
+        </div>
+      </section>
+
+      <section class="connection-card surface-card" aria-labelledby="connection-heading">
+        <div class="section-heading compact-heading">
+          <div><span class="section-kicker">01 / CONNECT</span><h2 id="connection-heading">Choose your conversation</h2></div>
+          <button id="refresh-tabs" class="text-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Refresh</button>
+        </div>
+        <div class="connection-controls">
+          <label class="select-label" for="telegram-tabs">Telegram Web tab</label>
+          <div class="select-wrap"><select id="telegram-tabs" aria-describedby="connection-help"><option value="">Looking for Telegram Web…</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <button id="open-telegram" class="filled-tonal-button" type="button" disabled>Open chat<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5m0-5-9 9M19 14v5H5V5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <p id="connection-help" class="helper-text">Open Web A or Web K, sign in, and select a channel, group, or private chat. The extension uses that existing session only.</p>
+        <div id="chat-summary" class="chat-summary" hidden><span class="chat-avatar" id="chat-avatar">T</span><div><strong id="chat-title">Telegram chat</strong><span id="chat-meta"></span></div><span class="local-badge">ON DEVICE</span></div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="surface-card setup-card" aria-labelledby="setup-heading">
+          <div class="section-heading"><div><span class="section-kicker">02 / FORMAT</span><h2 id="setup-heading">Make it yours</h2></div><span class="step-icon" aria-hidden="true">↗</span></div>
+          <fieldset class="format-fieldset"><legend>Export format</legend><div class="format-grid">
+            <label class="format-option"><input type="radio" name="format" value="txt" checked><span class="format-card"><span class="format-icon">TXT</span><strong>Plain text</strong><small>Simple & portable</small><span class="format-check">✓</span></span></label>
+            <label class="format-option"><input type="radio" name="format" value="json"><span class="format-card"><span class="format-icon">{ }</span><strong>JSON</strong><small>Structured data</small><span class="format-check">✓</span></span></label>
+            <label class="format-option"><input type="radio" name="format" value="csv"><span class="format-card"><span class="format-icon">CSV</span><strong>Spreadsheet</strong><small>Rows & columns</small><span class="format-check">✓</span></span></label>
+            <label class="format-option"><input type="radio" name="format" value="html"><span class="format-card"><span class="format-icon">&lt;&gt;</span><strong>Web page</strong><small>Readable archive</small><span class="format-check">✓</span></span></label>
+          </div></fieldset>
+          <details class="advanced-settings"><summary>Extraction tuning<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><div class="settings-grid">
+            <label>Batch size<input id="config-batch" type="number" min="1" max="500" value="100"></label>
+            <label>Scroll delay (ms)<input id="config-delay" type="number" min="150" max="5000" step="50" value="450"></label>
+            <label>Boundary retries<input id="config-stalls" type="number" min="2" max="30" value="6"></label>
+          </div><p>Lower delays can be faster, but may trigger Telegram loading limits. The collector always backs off when the page is busy.</p></details>
+          <div class="palette-setting"><div><strong>Dynamic color</strong><small>Your seed, your palette</small></div><div class="swatches" role="group" aria-label="Color seed"><button class="swatch" data-color="#2481cc" style="--swatch:#2481cc" type="button" aria-label="Telegram blue"></button><button class="swatch" data-color="#65558f" style="--swatch:#65558f" type="button" aria-label="Lavender"></button><button class="swatch" data-color="#006a6a" style="--swatch:#006a6a" type="button" aria-label="Teal"></button><button class="swatch" data-color="#984061" style="--swatch:#984061" type="button" aria-label="Rose"></button><label class="custom-color" title="Custom color"><input id="seed-color" type="color" value="#2481cc" aria-label="Custom color seed"><span>+</span></label></div></div>
+        </section>
+
+        <section class="surface-card progress-card" aria-labelledby="progress-heading">
+          <div class="section-heading"><div><span class="section-kicker">03 / EXPORT</span><h2 id="progress-heading">Your archive, in motion</h2></div><span id="state-chip" class="state-chip">READY</span></div>
+          <div class="progress-visual">
+            <div id="progress-orbit" class="progress-orbit" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="orbit-track" cx="60" cy="60" r="52"></circle><circle id="progress-circle" class="orbit-value" cx="60" cy="60" r="52"></circle></svg><div class="progress-center"><svg viewBox="0 0 32 32"><path d="M7 16h18M16 7v18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div></div>
+            <div class="progress-copy"><strong id="progress-title">Ready when you are</strong><p id="progress-description">Select a chat and choose a format to begin.</p></div>
+          </div>
+          <div class="linear-progress" id="linear-progress" role="progressbar" aria-label="Export progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="linear-progress-value"></span></div>
+          <div class="stats-grid"><div><span id="message-count">0</span><small>messages</small></div><div><span id="export-speed">0.0</span><small>msg / sec</small></div><div><span id="elapsed-time">00:00</span><small>elapsed</small></div></div>
+          <div class="export-controls"><button id="primary-action" class="primary-button" type="button" disabled><span id="primary-action-label">Start export</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="pause-action" class="tonal-button" type="button" disabled>Pause</button><button id="cancel-action" class="text-button danger-button" type="button" disabled>Cancel</button></div>
+          <p id="progress-footnote" class="helper-text center-helper">Messages are checkpointed locally after every batch.</p>
+        </section>
+
+        <aside class="surface-card session-card" aria-labelledby="session-heading">
+          <div class="section-heading"><div><span class="section-kicker">SAFE BY DESIGN</span><h2 id="session-heading">Local checkpoint</h2></div><span class="shield-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8.5 12 2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="checkpoint-illustration" aria-hidden="true"><div class="checkpoint-ring"><span id="checkpoint-percent">0</span><small>saved</small></div><div class="checkpoint-lines"><span></span><span></span><span></span></div></div>
+          <dl class="checkpoint-details"><div><dt>Status</dt><dd id="checkpoint-status">No checkpoint</dd></div><div><dt>Last saved</dt><dd id="checkpoint-time">—</dd></div><div><dt>Boundary</dt><dd id="checkpoint-boundary">Not reached</dd></div></dl>
+          <button id="clear-checkpoint" class="text-button clear-button" type="button" disabled>Clear saved checkpoint</button>
+          <div class="privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><p><strong>Nothing leaves this browser.</strong><br>No API keys, accounts, analytics, or remote servers.</p></div>
+        </aside>
+      </div>
+
+      <section class="surface-card activity-card" aria-labelledby="activity-heading"><div class="section-heading compact-heading"><div><span class="section-kicker">LIVE PREVIEW</span><h2 id="activity-heading">Recently captured</h2></div><span class="live-label"><span></span>LOCAL ACTIVITY</span></div><div id="recent-messages" class="recent-messages"><div class="empty-activity"><span class="empty-icon">☁</span><p>Your latest captured messages will appear here.</p><small>Text stays in this tab and your local checkpoint.</small></div></div></section>
+    </main>
+    <footer class="app-footer"><span>Telegram Message Exporter <b>·</b> Manifest V3</span><span>Web A + Web K <b>·</b> Chrome / Edge / Brave</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
