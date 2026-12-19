@@ -1,0 +1,17 @@
+{
+  "name": "telegram-message-exporter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Manifest V3 local Telegram Web message exporter",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:unit": "node --test tests/shared.test.js tests/formats.test.js tests/db.test.js tests/manifest.test.js",
+    "test:browser": "node --test tests/browser.test.js",
+    "test:live": "node tests/live.mjs",
+    "check": "node scripts/validate-source.js && npm test"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.0.0",
+    "playwright": "^1.51.0"
+  }
+}
