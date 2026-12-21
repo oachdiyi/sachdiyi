@@ -77,3 +77,7 @@ khalil-gym/
 - HTML semantic + ARIA على القوائم والأزرار
 - No external JS animation libraries; animations via CSS + IntersectionObserver
 - No API keys or secrets in the code
+
+## Netpulse Windows application
+
+The independent Rust application in [`network-pulse/`](network-pulse/README.md) provides native Windows network diagnostics, adaptive internet speed tests, and a Material 3 Expressive desktop interface. Its optimized standalone executable and build instructions are included in that directory; the React gym site is unchanged.

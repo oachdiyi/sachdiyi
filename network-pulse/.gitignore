@@ -1,0 +1,4 @@
+/target/
+/dist/*
+!/dist/network-pulse.exe
+!/dist/SHA256SUMS.txt
